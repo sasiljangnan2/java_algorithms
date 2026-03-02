@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.StringTokenizer;
 
+// 인접 리스트로 그래프를 구성하고 DFS/BFS 방문 순서를 출력하는 예제
 public class DFS_BFS {
     static LinkedList<Integer>[] adj;
     static boolean[] visited;
@@ -37,11 +38,12 @@ public class DFS_BFS {
             }
         }
     }
+
     public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine());
         System.out.println("DFS_BFS");
         System.out.println("노드 수, 간선 수, 시작 노드 입력");
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
         int N = Integer.parseInt(st.nextToken()); // 노드 수
         int M = Integer.parseInt(st.nextToken()); // 간선 수
         int V = Integer.parseInt(st.nextToken()); // 시작 노드
@@ -54,11 +56,12 @@ public class DFS_BFS {
             System.out.println("간선 입력 (예: 1 2)");
             st = new StringTokenizer(br.readLine());
             int a = Integer.parseInt(st.nextToken()); // a와 b는 양방향이므로 둘 다 추가
-            int b = Integer.parseInt(st.nextToken()); 
+            int b = Integer.parseInt(st.nextToken());
             adj[a].add(b);
             adj[b].add(a);
         }
-        for (int i = 1; i <= N; i++) Collections.sort(adj[i]);
+        for (int i = 1; i <= N; i++)
+            Collections.sort(adj[i]);
         visited = new boolean[N + 1];
         dfs(V);
         bfs(V);
