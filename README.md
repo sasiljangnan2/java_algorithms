@@ -1,18 +1,92 @@
-## Getting Started
+## 개요
+- 자바 공부하면서 배웠던 알고리즘 정리하는 자리임.
+- 대체로 백준 풀면서 나오는 알고리즘 문제들을 정리함.
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+## 알고리즘 간략 설명
 
-## Folder Structure
+- DFS/BFS: 그래프를 탐색하는 기본 알고리즘. DFS는 깊게 들어가며 탐색(깊이우선탐색), BFS는 가까운 노드부터 넓게 탐색(너비우선탐색). 둘 다 그래프 전체 탐색 기준으로 시간복잡도는 O(V+E). 보통 연결 요소 탐색, 경로 존재 확인, 최소 간선 수 탐색(무가중치) 문제에 사용함.
+- Dijkstra: 가중치가 그래프에서 한 시작점으로부터 다른 노드까지의 최단 거리를 구하는 알고리즘. 우선순위 큐를 사용하면 일반적으로 O((V+E)logV)의 시간복잡도를 가짐. 지도/네트워크 라우팅처럼 비용이 있는 최단 경로 문제에서 자주 사용함.
+- Heap(최대 힙): 부모 노드가 자식 노드보다 크거나 같은 완전이진트리 기반 자료구조. 최댓값 조회가 빠르고, 삽입/삭제 연산은 O(logN)에 수행됨. 우선순위가 높은 값을 반복적으로 꺼내야 하는 작업(우선순위 큐, 실시간 상위값 관리)에 적합함. 자바에는 우선순위 큐(PriorityQueue) 라이브러리가 있으므로 이 라이브러리를 사용하는게 더 좋음
 
-The workspace contains two folders by default, where:
+## 입력 예시
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+### Main.java로 실행할 때
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+첫 줄에 알고리즘 번호를 넣고, 이후 해당 알고리즘 입력을 이어서 넣습니다.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+#### 1) DFS_BFS 선택 예시
 
-## Dependency Management
+```text
+1
+4 5 1
+1 2
+1 3
+1 4
+2 4
+3 4
+```
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+### 1) DFS_BFS 예시 입력의 결과
+
+```text
+1 2 4 3
+1 2 3 4
+```
+
+#### 2) Dijkstra 선택 예시
+
+```text
+2
+5
+7
+1 2 2
+1 3 3
+1 4 1
+2 3 4
+2 5 5
+3 5 6
+4 5 2
+1 5
+```
+
+### 2) Dijkstra 예시 입력의 결과
+
+```text
+3
+```
+
+
+#### 3) Heap 선택 예시
+
+```text
+3
+9
+3
+5
+0
+6
+0
+0
+2
+0
+0
+```
+
+### 3) Heap 예시 입력의 결과
+
+```text
+5
+6
+3
+2
+0
+```
+
+### 알고리즘 파일 단독 실행 입력 형식
+
+- DFS_BFS.java: 첫 줄 `N M V`, 이후 `M`줄 간선 `a b`
+- Dijkstra.java: 첫 줄 `n`, 둘째 줄 `m`, 이후 `m`줄 `u v cost`, 마지막 줄 `start end`
+- Heap.java: 첫 줄 명령 수 `N`, 이후 `N`줄 정수 명령(`0`은 최대값 출력/삭제, 양수는 삽입)
+
+
+
